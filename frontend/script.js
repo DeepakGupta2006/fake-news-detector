@@ -1,5 +1,5 @@
 // Change this if your Flask API runs on a different host/port.
-const API_URL = "http://localhost:5000/predict";
+const API_URL = "https://fake-news-detector-4h7t.onrender.com/predict";
 
 document.getElementById("apiUrlDisplay").textContent = API_URL;
 
