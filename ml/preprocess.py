@@ -26,6 +26,15 @@ where's which while who who's whom why why's with won't would
 wouldn't you you'd you'll you're you've your yours yourself yourselves
 """.split())
 
+# Publisher names / datelines are "give-aways" that let a model memorise the
+# SOURCE instead of the writing style (data leakage). Strip them so the model
+# cannot cheat, and so articles from any outlet are treated alike.
+SOURCE_RE = re.compile(
+    r"\b(reuters|associated press|ap news|cnn|bbc|npr|guardian|nytimes|"
+    r"new york times|washington post|al jazeera|bloomberg|fox news|"
+    r"breitbart|infowars|21st century wire|politifact)\b"
+)
+
 URL_RE = re.compile(r"https?://\S+|www\.\S+")
 HTML_RE = re.compile(r"<.*?>")
 NON_ALPHA_RE = re.compile(r"[^a-z\s]")
@@ -43,6 +52,7 @@ def clean_text(text: str, remove_stopwords: bool = True) -> str:
         return ""
 
     text = text.lower()
+    text = SOURCE_RE.sub(" ", text)
     text = URL_RE.sub(" ", text)
     text = HTML_RE.sub(" ", text)
     text = NON_ALPHA_RE.sub(" ", text)

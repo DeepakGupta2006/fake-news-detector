@@ -4,7 +4,7 @@ Flask API for the Fake News Detector.
 Endpoints:
   GET  /health          -> {"status": "ok", "model_loaded": true}
   POST /predict         -> body: {"text": "..."}
-                            returns: {"label", "confidence", "probabilities"}
+                            returns: {"label" (REAL|FAKE|UNCERTAIN), "leaning", "confidence", "probabilities", "warnings"}
 
 Run:
     python api/app.py
@@ -19,7 +19,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ml"))
-from preprocess import clean_text  # type: ignore # noqa: E402
+from predict import classify  # type: ignore # noqa: E402
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.path.join(BASE_DIR, "models")
@@ -66,20 +66,7 @@ def predict():
     if not text:
         return jsonify({"error": "Please provide non-empty 'text' in the JSON body."}), 400
 
-    cleaned = clean_text(text)
-    vec = vectorizer.transform([cleaned])
-
-    pred_label = model.predict(vec)[0]
-    proba = model.predict_proba(vec)[0]
-    classes = model.classes_
-    prob_dict = {cls: round(float(p), 4) for cls, p in zip(classes, proba)}
-    confidence = prob_dict[pred_label]
-
-    return jsonify({
-        "label": pred_label,
-        "confidence": confidence,
-        "probabilities": prob_dict,
-    })
+    return jsonify(classify(text, model, vectorizer))
 
 
 load_artifacts()

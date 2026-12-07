@@ -55,20 +55,31 @@ analyzeBtn.addEventListener("click", async () => {
 });
 
 function renderResult(data, originalText) {
-  const isReal = data.label.toUpperCase() === "REAL";
+  const label = data.label.toUpperCase();
+  const text = { REAL: "✅ Likely Real", FAKE: "⚠️ Likely Fake", UNCERTAIN: "❓ Can't tell" }[label];
+  const cls = { REAL: "real", FAKE: "fake", UNCERTAIN: "uncertain" }[label];
 
-  resultLabel.textContent = isReal ? "✅ Likely Real" : "⚠️ Likely Fake";
-  resultLabel.className = "result-label " + (isReal ? "real" : "fake");
-  resultConfidence.textContent = `${(data.confidence * 100).toFixed(1)}% confidence`;
+  resultLabel.textContent = text;
+  resultLabel.className = "result-label " + cls;
+  resultConfidence.textContent = `${(data.confidence * 100).toFixed(1)}% confidence` +
+    (label === "UNCERTAIN" ? ` (leaning ${data.leaning})` : "");
 
   const realProb = (data.probabilities.REAL ?? 0) * 100;
   const fakeProb = (data.probabilities.FAKE ?? 0) * 100;
   barReal.style.width = `${realProb}%`;
   barFake.style.width = `${fakeProb}%`;
 
-  resultCard.classList.remove("hidden");
+  let note = document.getElementById("resultWarnings");
+  if (!note) {
+    note = document.createElement("ul");
+    note.id = "resultWarnings";
+    note.className = "result-warnings";
+    resultCard.appendChild(note);
+  }
+  note.innerHTML = (data.warnings || []).map((w) => `<li>${w}</li>`).join("");
 
-  addToHistory(originalText, data.label, data.confidence);
+  resultCard.classList.remove("hidden");
+  addToHistory(originalText, label, data.confidence);
 }
 
 function addToHistory(text, label, confidence) {
@@ -81,7 +92,7 @@ function addToHistory(text, label, confidence) {
     const snippet = item.text.length > 60 ? item.text.slice(0, 60) + "..." : item.text;
     li.innerHTML = `
       <span class="snippet">${escapeHtml(snippet)}</span>
-      <strong style="color:${item.label.toUpperCase() === "REAL" ? "#1f9d55" : "#d9364b"}">
+      <strong style="color:${{REAL:"#1f9d55",FAKE:"#d9364b"}[item.label.toUpperCase()] || "#b7791f"}">
         ${item.label.toUpperCase()} (${(item.confidence * 100).toFixed(0)}%)
       </strong>
     `;

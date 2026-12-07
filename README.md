@@ -41,6 +41,50 @@ fake-news-detector/
 └── requirements.txt
 ```
 
+## 🚀 v2 upgrade - what changed and why
+
+| | v1 | v2 |
+|---|---|---|
+| Training data | ISOT only (2016-17) | ISOT + `fake_or_real_news` (more outlets, more topics) |
+| Features | 10k TF-IDF | 60k TF-IDF, 1-2 grams, `min_df`, `sublinear_tf` |
+| Leakage | Reuters dateline stripped | + publisher names stripped everywhere (`preprocess.py`) |
+| Evaluation | 1 random split (98.4%) | in-distribution + per-dataset + **leave-one-dataset-out** |
+| Output | REAL / FAKE | REAL / FAKE / **UNCERTAIN** + warnings (short text, style-only) |
+| Fresh news | none | `scripts/fetch_latest_news.py` pulls current RSS news |
+
+### Honest numbers (`models/metrics.json`)
+
+| Test | Accuracy |
+|---|---|
+| Mixed held-out split (both datasets) | **96.0%** |
+| ISOT portion | 97.8% |
+| `fake_or_real_news` portion | 85.4% (v1 model scored **61%** on this data) |
+| Trained *without* a dataset, tested on it | 58-66% |
+
+The last row is the important one: **a model trained on one source does not
+transfer well to articles from other sources/years.** The v1 "98.4%" only
+measured how well the model recognised its own dataset. Adding more varied
+data is what improves real-world behaviour; the model still reads *writing
+style*, it cannot check facts.
+
+### Keep the model fresh with latest news
+
+```bash
+python scripts/get_datasets.py            # downloads the 2nd dataset (~30 MB)
+python scripts/fetch_latest_news.py       # current headlines+summaries from BBC, Guardian, NPR, NYT, Al Jazeera, DW, ABC, CBC
+python ml/train_model.py                  # trains + reports, incl. "how many current real articles are called REAL"
+python ml/train_model.py --include-latest # optionally TRAIN on the fresh articles too
+```
+
+Add `--full` to the fetch script (`pip install trafilatura`) to download full
+article text instead of RSS summaries. Run it weekly to keep adding data.
+
+> **Era-bias warning:** fresh articles are all REAL, but the FAKE examples are
+> still 2016-era. Training on fresh REAL only (`--include-latest`) can teach the
+> model "modern wording = real". Use it as a *test set* by default, and only
+> train on it once you also add modern FAKE examples (e.g. claims from
+> fact-checking sites such as Snopes/PolitiFact).
+
 ## About the datasets
 
 There are two CSVs in `data/`:

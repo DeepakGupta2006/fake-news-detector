@@ -1,0 +1,9 @@
+venv/
+.venv/
+then/
+__pycache__/
+*.pyc
+.vscode/
+# big datasets: download with  python scripts/get_datasets.py
+data/*.csv
+!data/sample_data.csv

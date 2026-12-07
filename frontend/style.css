@@ -167,3 +167,6 @@ button:disabled { opacity: 0.5; cursor: default; }
   font-size: 0.8rem;
   color: var(--muted);
 }
+
+.result-label.uncertain { color: #b7791f; }
+.result-warnings { margin: 12px 0 0; padding-left: 18px; font-size: 0.8rem; color: #6b7280; }
