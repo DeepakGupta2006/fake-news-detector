@@ -74,8 +74,6 @@ body {
 
 /* ---------- hero ---------- */
 .hero { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 56px 24px 8px; }
-.case-no { margin: 0 0 14px; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
-.case-no b { color: var(--mint); }
 
 h1 {
   margin: 0; line-height: .9; font-family: var(--f-display); font-weight: 900;
@@ -289,7 +287,6 @@ textarea::placeholder { color: rgba(18, 8, 31, .38); }
 @media (max-width: 560px) {
   .ticker { transform: rotate(-.6deg) scale(1.05); font-size: .64rem; }
   .hero { padding: 38px 18px 0; }
-  .case-no { font-size: .68rem; letter-spacing: .16em; }
   h1 { font-size: 11.4vw; }
   .h-news { margin-left: .2em; -webkit-text-stroke-width: 1.5px; text-shadow: 4px 4px 0 var(--violet); }
   .tagline { margin-top: 20px; font-size: 1.3rem; }

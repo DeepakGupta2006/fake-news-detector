@@ -167,7 +167,7 @@ def main():
             print(f"[3] Trained WITHOUT {s}, tested on it: {loso[s]:.4f}  <- real-world-like")
     metrics["leave_one_source_out_accuracy"] = loso
 
-  
+    # final model on everything
     print("\nFitting final model on all data...")
     vec = make_vectorizer(args.max_features)
     X = vec.fit_transform(df["clean"])

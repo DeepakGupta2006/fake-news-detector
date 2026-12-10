@@ -24,13 +24,11 @@
     "real_dataset"
   ],
   "per_source_accuracy": {
-    "fake_or_real_news": 0.8549,
-    "real_dataset": 0.9775
+    "fake_or_real_news": 0.8541,
+    "real_dataset": 0.9776
   },
   "leave_one_source_out_accuracy": {
     "fake_or_real_news": 0.5816,
-    "real_dataset": 0.6815
-  },
-  "latest_real_news_recall": 0.5368,
-  "latest_real_news_n": 367
+    "real_dataset": 0.6644
+  }
 }
