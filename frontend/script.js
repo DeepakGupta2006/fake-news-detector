@@ -59,7 +59,7 @@ let wakeTimer = null;
   }
 })();
 
-$("caseNo").textContent = "#" + String(Math.floor(Math.random() * 9000) + 1000);
+
 
 // --- input helpers ------------------------------------------------
 articleInput.addEventListener("input", () => {
