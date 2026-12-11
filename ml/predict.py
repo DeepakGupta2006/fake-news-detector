@@ -19,7 +19,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from preprocess import clean_text  # noqa: E402
 
 MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")
-UNCERTAIN_BELOW = 0.70   # confidence under this -> UNCERTAIN
+UNCERTAIN_BELOW = 0.70 
 MIN_WORDS = 25           # shorter than this -> warn (headlines are unreliable)
 
 
